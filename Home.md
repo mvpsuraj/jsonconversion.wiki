@@ -1,101 +1,177 @@
-{
-    "Instances": [
-        {
-            "Status": {
-                "Timeline": {
-                    "ReadyDateTime": "2018-01-26T07:27:55.754000+00:00",
-                    "CreationDateTime": "2018-01-26T07:14:25.049000+00:00"
-                },
-                "State": "RUNNING"
+[  
+   {  
+      "TableName":"ClusterStartUp",
+      "JobFlowId":"j-X7TM6QFIG8BT",
+      "CFTName":"CCTAN-ANHVAUTH",
+      "ClusterName":"CCTAN-ANHVAUTH",
+      "ApplicationList":[  
+         "Hue 3.12.0",
+         "Tez 0.8.4",
+         "Hive 2.3.0"
+      ],
+      "IamEc2RoleId":"arn:aws:iam::866316499622:role/CCTAN-ANHVAUTH-EMREC2Role-1SLKMV72SFKCC",
+      "TimeStamp":1515688672
+   },
+   {  
+      "TableName":"AdRole",
+      "AdRoleID":"CN=ROL AWS GIS CLOUDENG NONPRD ENG,OU=Role,OU=Groups,OU=DEV,o=vanguard",
+      "JobFlowId":"j-X7TM6QFIG8BT",
+      "TimeStamp":1515688999
+   },
+   {  
+      "TableName":"IAMPerms",
+      "IamRoleId":"arn:aws:iam::866316499622:role/CCTAN-ANHVAUTH-EMREC2Role-1SLKMV72SFKCC",
+      "IsInlinePolicy":false,
+      "IamPolicyName":"ERO-HiveAuthClusterNonProdPasswordVaultRemotePolicy",
+      "IamPolicyBody":{  
+         "Version":"2012-10-17",
+         "Statement":[  
+            {  
+               "Action":[  
+                  "logs:CreateLogGroup",
+                  "logs:CreateLogStream",
+                  "logs:PutLogEvents",
+                  "logs:DescribeLogStreams"
+               ],
+               "Resource":[  
+                  "arn:aws:logs:*:*:*"
+               ],
+               "Effect":"Allow"
             },
-            "Ec2InstanceId": "i-025d4520466c9a4df",
-            "Id": "ci-2A1EPPVUUIGEW",
-            "PrivateDnsName": "ip-10-155-169-92.ec2.internal",
-            "PrivateIpAddress": "10.155.169.92",
-            "EbsVolumes": [
-                {
-                    "Device": "/dev/sdb",
-                    "VolumeId": "vol-04d78eee00149054e"
-                }
-            ],
-            "InstanceGroupId": "ig-U03DXUKWBJXT",
-            "InstanceType": "m4.xlarge",
-            "Market": "ON_DEMAND"
-        },
-        {
-            "Status": {
-                "Timeline": {
-                    "ReadyDateTime": "2018-01-26T07:22:20.263000+00:00",
-                    "CreationDateTime": "2018-01-26T07:14:25.049000+00:00"
-                },
-                "State": "RUNNING"
+            {  
+               "Action":[  
+                  "cloudwatch:PutMetricAlarm",
+                  "cloudwatch:PutMetricData"
+               ],
+               "Resource":[  
+                  "*"
+               ],
+               "Effect":"Allow",
+               "Sid":"Stmt1473183694514"
             },
-            "Ec2InstanceId": "i-0bb65316033f565c0",
-            "Id": "ci-12GCYTS9MVQH8",
-            "PrivateDnsName": "ip-10-155-169-116.ec2.internal",
-            "PrivateIpAddress": "10.155.169.116",
-            "EbsVolumes": [
-                {
-                    "Device": "/dev/sdb",
-                    "VolumeId": "vol-0382e2bf28fc28cbf"
-                }
-            ],
-            "InstanceGroupId": "ig-7TMWSZ3YSCW0",
-            "InstanceType": "m4.xlarge",
-            "Market": "ON_DEMAND"
-        },
-        {
-            "Status": {
-                "Timeline": {
-                    "ReadyDateTime": "2018-01-26T07:22:43.009000+00:00",
-                    "CreationDateTime": "2018-01-26T07:14:25.049000+00:00"
-                },
-                "State": "RUNNING"
+            {  
+               "Action":[  
+                  "kms:Decrypt",
+                  "kms:List*"
+               ],
+               "Resource":[  
+                  "arn:aws:kms:*:*:key/e0e64e42-1231-4951-b419-c11ce698f9e9",
+                  "arn:aws:kms:*:*:key/cd59a78f-894d-4715-b9bc-cd0935b567f5"
+               ],
+               "Effect":"Allow"
+            }
+         ]
+      },
+      "TimeStamp":1515688672
+   },
+   {  
+      "TableName":"IAMPerms",
+      "IamRoleId":"arn:aws:iam::866316499622:role/CCTAN-ANHVAUTH-EMREC2Role-1SLKMV72SFKCC",
+      "JobFlowId":"j-X7TM6QFIG8BT",
+      "IsInlinePolicy":true,
+      "IamPolicyName":"EMREC2CustomerManaged",
+      "IamPolicyBody":{  
+         "Version":"2012-10-17",
+         "Statement":[  
+            {  
+               "Action":[  
+                  "cloudwatch:*",
+                  "dynamodb:*",
+                  "ec2:Describe*",
+                  "elasticmapreduce:Describe*",
+                  "elasticmapreduce:ListBootstrapActions",
+                  "elasticmapreduce:ListClusters",
+                  "elasticmapreduce:ListInstanceGroups",
+                  "elasticmapreduce:ListInstances",
+                  "elasticmapreduce:ListSteps",
+                  "kinesis:CreateStream",
+                  "kinesis:DeleteStream",
+                  "kinesis:DescribeStream",
+                  "kinesis:GetRecords",
+                  "kinesis:GetShardIterator",
+                  "kinesis:MergeShards",
+                  "kinesis:PutRecord",
+                  "kinesis:SplitShard",
+                  "rds:Describe*",
+                  "sdb:*",
+                  "sns:*",
+                  "sqs:*"
+               ],
+               "Resource":"*",
+               "Effect":"Allow"
             },
-            "Ec2InstanceId": "i-09cf25ba41836c4be",
-            "Id": "ci-3LP2HKNJRWS8M",
-            "PrivateDnsName": "ip-10-155-168-129.ec2.internal",
-            "PrivateIpAddress": "10.155.168.129",
-            "EbsVolumes": [
-                {
-                    "Device": "/dev/sdb",
-                    "VolumeId": "vol-088802f23bbdcc566"
-                }
-            ],
-            "InstanceGroupId": "ig-7TMWSZ3YSCW0",
-            "InstanceType": "m4.xlarge",
-            "Market": "ON_DEMAND"
-        },
-        {
-            "Status": {
-                "Timeline": {
-                    "ReadyDateTime": "2018-01-26T07:22:43.014000+00:00",
-                    "CreationDateTime": "2018-01-26T07:14:25.049000+00:00"
-                },
-                "State": "RUNNING"
+            {  
+               "Action":[  
+                  "s3:GetObject",
+                  "s3:GetObjectVersion"
+               ],
+               "Resource":[  
+                  "arn:aws:s3:::elasticmapreduce/*"
+               ],
+               "Effect":"Allow",
+               "Sid":"AWSS3BucketPermissions"
             },
-            "Ec2InstanceId": "i-0b57bd8b3c16aad4f",
-            "Id": "ci-1M9XASGS0AFYO",
-            "PrivateDnsName": "ip-10-155-168-116.ec2.internal",
-            "PrivateIpAddress": "10.155.168.116",
-            "EbsVolumes": [
-                {
-                    "Device": "/dev/sdb",
-                    "VolumeId": "vol-0b945b7e2aa8131c0"
-                }
-            ],
-            "InstanceGroupId": "ig-7TMWSZ3YSCW0",
-            "InstanceType": "m4.xlarge",
-            "Market": "ON_DEMAND"
-        }
-    ],
-    "ResponseMetadata": {
-        "HTTPStatusCode": 200,
-        "RequestId": "83981135-026a-11e8-b60f-19290b0904b1",
-        "HTTPHeaders": {
-            "x-amzn-requestid": "83981135-026a-11e8-b60f-19290b0904b1",
-            "date": "Fri, 26 Jan 2018 07:28:32 GMT",
-            "content-length": "1849",
-            "content-type": "application/x-amz-json-1.1"
-        }
-    }
+            {  
+               "Action":[  
+                  "s3:ListBucket",
+                  "s3:ListAllMyBuckets"
+               ],
+               "Resource":[  
+                  "*"
+               ],
+               "Effect":"Allow",
+               "Sid":"AWSS3ListBucketPermissions"
+            },
+            {  
+               "Action":[  
+                  "s3:PutObject",
+                  "s3:GetObject",
+                  "s3:GetObjectVersion"
+               ],
+               "Resource":[  
+                  "arn:aws:s3:::application-payload-vgi-ops-int-us-east-1/hive-auth-cluster/logs/*",
+                  "arn:aws:s3:::application-payload-vgi-ops-int-us-east-1/hive-auth-cluster/CCTAN-ANHVAUTH/*"
+               ],
+               "Effect":"Allow",
+               "Sid":"DSStackS3BucketPermissions"
+            }
+         ]
+      },
+      "TimeStamp":1515688672
+   },
+   {  
+      "TableName":"S3BucketData",
+      "BucketName":"application-payload-vgi-ops-eng-us-east-1",
+      "BucketPolicyBody":{  
+         "Version":"2012-10-17",
+         "Id":"SecureBucketPolicy",
+         "Statement":[  
+            {  
+               "Sid":"DenyUnEncryptedObjectUploads",
+               "Effect":"Deny",
+               "Principal":"*",
+               "Action":"s3:PutObject",
+               "Resource":"arn:aws:s3:::application-payload-vgi-ops-eng-us-east-1/*",
+               "Condition":{  
+                  "Null":{  
+                     "s3:x-amz-server-side-encryption":"true"
+                  }
+               }
+            },
+            {  
+               "Sid":"EnforceSSL",
+               "Effect":"Deny",
+               "Principal":"*",
+               "Action":"s3:*",
+               "Resource":"arn:aws:s3:::application-payload-vgi-ops-eng-us-east-1/*",
+               "Condition":{  
+                  "Bool":{  
+                     "aws:SecureTransport":"false"
+                  }
+               }
+            }
+         ]
+      },
+      "TimeStamp":1515688888
+   }
+]
