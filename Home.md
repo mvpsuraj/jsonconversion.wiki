@@ -1,1 +1,123 @@
-example
+
+# coding: utf-8
+
+# In[1]:
+
+
+import pandas as pd
+
+
+# In[2]:
+
+
+jsonp=[
+    {
+      "user": {
+        "reputation": 42660,
+        "user_id": 4909087,
+        "user_type": "registered",
+        "accept_rate": 96,
+        "profile_image": "https://i.stack.imgur.com/q6xFr.jpg?s=128&g=1",
+        "display_name": "cᴏʟᴅsᴘᴇᴇᴅ",
+        "link": "https://stackoverflow.com/users/4909087/c%e1%b4%8f%ca%9f%e1%b4%85s%e1%b4%98%e1%b4%87%e1%b4%87%e1%b4%85"
+      },
+      "post_count": 347,
+      "score": 623
+    },
+    {
+      "user": {
+        "reputation": 173184,
+        "user_id": 2901002,
+        "user_type": "registered",
+        "accept_rate": 96,
+        "profile_image": "https://i.stack.imgur.com/hMDvl.jpg?s=128&g=1",
+        "display_name": "jezrael",
+        "link": "https://stackoverflow.com/users/2901002/jezrael"
+      },
+      "post_count": 396,
+      "score": 613
+    },
+    {
+      "user": {
+        "reputation": 95634,
+        "user_id": 2336654,
+        "user_type": "registered",
+        "accept_rate": 96,
+        "profile_image": "https://i.stack.imgur.com/mQIca.jpg?s=128&g=1",
+        "display_name": "piRSquared",
+        "link": "https://stackoverflow.com/users/2336654/pirsquared"
+      },
+      "post_count": 163,
+      "score": 360
+    },
+    {
+      "user": {
+        "reputation": 13646,
+        "user_id": 7964527,
+        "user_type": "registered",
+        "accept_rate": 100,
+        "profile_image": "https://i.stack.imgur.com/mD4ZC.jpg?s=128&g=1",
+        "display_name": "Wen",
+        "link": "https://stackoverflow.com/users/7964527/wen"
+      },
+      "post_count": 213,
+      "score": 325
+    },
+ ]
+
+
+
+# In[5]:
+
+
+import json
+#arr = json.loads(jsonp)
+print(type(jsonp))
+
+
+# In[6]:
+
+
+df = pd.DataFrame(jsonp)
+
+
+# In[7]:
+
+
+print(df.head(5))
+
+
+# In[12]:
+
+
+dfg = pd.DataFrame(lsp.tolist())
+
+
+# In[13]:
+
+
+dfg.head(10)
+
+
+# In[14]:
+
+
+Finalp = pd.concat([df, dfg], axis=1)
+
+
+# In[15]:
+
+
+Finalp.head(5)
+
+
+# In[17]:
+
+
+Final = Finalp.drop("user", axis=1) 
+
+
+# In[18]:
+
+
+Final.head(5)
